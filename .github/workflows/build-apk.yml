@@ -2,7 +2,7 @@ name: Compilar APK de EduOS
 
 on:
   push:
-    branches: [ "main", "master" ] # Se ejecuta al subir cambios
+    branches: [ "main", "master" ] # Se ejecuta al subir cambios a estas ramas
   workflow_dispatch: # Te permite ejecutarlo manualmente con un botón
 
 jobs:
@@ -26,6 +26,8 @@ jobs:
 
     - name: 4. Configurar el SDK de Android
       uses: android-actions/setup-android@v3
+      with:
+        packages: 'platform-tools' # Esto soluciona el error del paquete 'tools'
 
     - name: 5. Instalar Capacitor
       run: |
