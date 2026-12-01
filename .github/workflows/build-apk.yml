@@ -39,13 +39,24 @@ jobs:
         npx cap add android
         npx cap sync
 
-    - name: 7. Compilar el APK
+    - name: 7. Solucionar conflicto de versiones de Kotlin
+      run: |
+        # Inserta el bloque de resolutionStrategy al final del archivo build.gradle
+        echo "
+        configurations.all {
+            resolutionStrategy {
+                force 'org.jetbrains.kotlin:kotlin-stdlib:1.8.22'
+                force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22'
+            }
+        }" >> android/app/build.gradle
+
+    - name: 8. Compilar el APK
       run: |
         cd android
         chmod +x gradlew
         ./gradlew assembleDebug
 
-    - name: 8. Guardar el APK para descargar
+    - name: 9. Guardar el APK para descargar
       uses: actions/upload-artifact@v4
       with:
         name: EduOS-APK
